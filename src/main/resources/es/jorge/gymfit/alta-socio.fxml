@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane fx:id="raiz" prefHeight="800.0" prefWidth="1280.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="es.jorge.gymfit.AltaSocioController">
+
+    <!-- ARRIBA: barra de menús + barra de herramientas -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="_Archivo">
+                    <MenuItem text="Nuevo socio" accelerator="Shortcut+N" onAction="#nuevoSocio"/>
+                    <MenuItem text="Guardar socio" accelerator="Shortcut+S" onAction="#guardarSocio"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Imprimir ficha…" accelerator="Shortcut+P" onAction="#noDisponible"/>
+                    <MenuItem text="Exportar lista de socios…" accelerator="Shortcut+Shift+E" onAction="#noDisponible"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Salir" accelerator="Shortcut+Q" onAction="#salir"/>
+                </Menu>
+                <Menu text="_Editar">
+                    <MenuItem text="Deshacer" accelerator="Shortcut+Z" onAction="#noDisponible"/>
+                    <MenuItem text="Rehacer" accelerator="Shortcut+Y" onAction="#noDisponible"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Cortar" accelerator="Shortcut+X" onAction="#noDisponible"/>
+                    <MenuItem text="Copiar" accelerator="Shortcut+C" onAction="#noDisponible"/>
+                    <MenuItem text="Pegar" accelerator="Shortcut+V" onAction="#noDisponible"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Buscar socio…" accelerator="Shortcut+F" onAction="#enfocarBusqueda"/>
+                </Menu>
+                <Menu text="_Ver">
+                    <CheckMenuItem fx:id="menuVerHerramientas" selected="true" text="Barra de herramientas"/>
+                    <CheckMenuItem fx:id="menuVerLista" selected="true" text="Lista de socios"/>
+                </Menu>
+                <Menu text="_Socios">
+                    <MenuItem text="Editar ficha" accelerator="Shortcut+E" onAction="#noDisponible"/>
+                    <MenuItem text="Renovar cuota" accelerator="Shortcut+R" onAction="#noDisponible"/>
+                    <MenuItem text="Congelar cuota" onAction="#noDisponible"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Dar de baja…" onAction="#darDeBaja"/>
+                </Menu>
+                <Menu text="_Cuotas">
+                    <MenuItem text="Tarifas…" onAction="#noDisponible"/>
+                    <MenuItem text="Cobros pendientes" onAction="#noDisponible"/>
+                </Menu>
+                <Menu text="_Informes">
+                    <MenuItem text="Altas del mes" onAction="#noDisponible"/>
+                    <MenuItem text="Socios por clase" onAction="#noDisponible"/>
+                </Menu>
+                <Menu text="Ay_uda">
+                    <MenuItem text="Manual de uso" accelerator="F1" onAction="#noDisponible"/>
+                    <MenuItem text="Atajos de teclado" onAction="#mostrarAtajos"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Acerca de GymFit Manager" onAction="#noDisponible"/>
+                </Menu>
+            </MenuBar>
+
+            <ToolBar fx:id="barraHerramientas" styleClass="barra-herramientas">
+                <Button onAction="#nuevoSocio" text="Nuevo socio">
+                    <graphic>
+                        <SVGPath styleClass="icono" content="M9 3a4 4 0 1 1 0 8a4 4 0 1 1 0-8z M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6z M18 7h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+                    </graphic>
+                    <tooltip><Tooltip text="Empezar un alta nueva (Ctrl+N)"/></tooltip>
+                </Button>
+                <Button onAction="#guardarSocio" text="Guardar">
+                    <graphic>
+                        <SVGPath styleClass="icono" fillRule="EVEN_ODD" content="M4 3h13l4 4v14H4z M7 5v5h9V5z M8 14h9v5H8z"/>
+                    </graphic>
+                    <tooltip><Tooltip text="Guardar el socio (Ctrl+S)"/></tooltip>
+                </Button>
+                <Separator orientation="VERTICAL"/>
+                <Button onAction="#noDisponible" text="Imprimir ficha">
+                    <graphic>
+                        <SVGPath styleClass="icono" fillRule="EVEN_ODD" content="M7 3h10v5H7z M3 9h18v8h-4v4H7v-4H3z M9 14h6v5H9z"/>
+                    </graphic>
+                    <tooltip><Tooltip text="Imprimir la ficha del socio seleccionado (Ctrl+P)"/></tooltip>
+                </Button>
+                <Button onAction="#noDisponible" text="Exportar">
+                    <graphic>
+                        <SVGPath styleClass="icono" content="M11 3h2v9l3-3l1.4 1.4L12 15.8l-5.4-5.4L8 9l3 3z M4 17h2v2h12v-2h2v4H4z"/>
+                    </graphic>
+                    <tooltip><Tooltip text="Exportar la lista de socios a Excel (Ctrl+Shift+E)"/></tooltip>
+                </Button>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button onAction="#mostrarAtajos" text="Ayuda">
+                    <graphic>
+                        <SVGPath styleClass="icono" fillRule="EVEN_ODD" content="M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20z M11 16h2v2h-2z M12 6c-2.2 0-4 1.6-4 3.6h2c0-1 .9-1.6 2-1.6s2 .6 2 1.6c0 1.7-3 1.6-3 4.4h2c0-2 3-2.2 3-4.4C16 7.6 14.2 6 12 6z"/>
+                    </graphic>
+                    <tooltip><Tooltip text="Manual y atajos de teclado (F1)"/></tooltip>
+                </Button>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- CENTRO: formulario (izquierda) + lista de socios (derecha) -->
+    <center>
+        <HBox spacing="20.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/></padding>
+
+            <!-- Formulario de alta -->
+            <ScrollPane fitToWidth="true" prefWidth="560.0" minWidth="520.0" styleClass="scroll-tarjeta">
+                <VBox spacing="6.0" styleClass="tarjeta">
+                    <Label styleClass="titulo" text="Alta de socio"/>
+                    <Label styleClass="subtitulo" text="Los campos marcados con * son obligatorios."/>
+
+                    <!-- Mensaje de error / confirmación (oculto por defecto) -->
+                    <HBox fx:id="avisoCaja" managed="false" visible="false" spacing="10.0" styleClass="aviso-error">
+                        <Label fx:id="avisoIcono" text="!" styleClass="aviso-icono"/>
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label fx:id="avisoTitulo" styleClass="aviso-titulo" wrapText="true"/>
+                            <Label fx:id="avisoTexto" wrapText="true"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label maxWidth="Infinity" styleClass="seccion" text="Datos personales"/>
+                    <GridPane hgap="12.0" vgap="7.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150.0" prefWidth="150.0"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Nombre *" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtNombre" promptText="Ej.: Laura" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Primer apellido *" GridPane.rowIndex="1"/>
+                        <TextField fx:id="txtApellido1" promptText="Ej.: Gómez" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Segundo apellido" GridPane.rowIndex="2"/>
+                        <TextField fx:id="txtApellido2" promptText="Ej.: Ruiz" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label text="Fecha de nacimiento *" GridPane.rowIndex="3"/>
+                        <DatePicker fx:id="dpNacimiento" promptText="dd/mm/aaaa" maxWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                        <Label text="Sexo" GridPane.rowIndex="4"/>
+                        <FlowPane hgap="18.0" vgap="8.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                            <RadioButton fx:id="rbMujer" text="Mujer">
+                                <toggleGroup><ToggleGroup fx:id="grupoSexo"/></toggleGroup>
+                            </RadioButton>
+                            <RadioButton fx:id="rbHombre" text="Hombre" toggleGroup="$grupoSexo"/>
+                            <RadioButton fx:id="rbOtro" text="Otro" toggleGroup="$grupoSexo"/>
+                        </FlowPane>
+
+                        <Label text="Provincia *" GridPane.rowIndex="5"/>
+                        <ComboBox fx:id="cbProvincia" promptText="Elige una provincia" maxWidth="260.0" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    </GridPane>
+
+                    <Label maxWidth="Infinity" styleClass="seccion" text="Cuota y clases"/>
+                    <GridPane hgap="12.0" vgap="7.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150.0" prefWidth="150.0"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Tipo de cuota *" GridPane.rowIndex="0"/>
+                        <FlowPane hgap="18.0" vgap="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <RadioButton fx:id="rbBasica" text="Básica">
+                                <toggleGroup><ToggleGroup fx:id="grupoCuota"/></toggleGroup>
+                            </RadioButton>
+                            <RadioButton fx:id="rbPlus" text="Plus" toggleGroup="$grupoCuota"/>
+                            <RadioButton fx:id="rbPremium" text="Premium" toggleGroup="$grupoCuota"/>
+                            <RadioButton fx:id="rbJoven" text="Joven (hasta 25)" toggleGroup="$grupoCuota"/>
+                            <RadioButton fx:id="rbSenior" text="Senior (+65)" toggleGroup="$grupoCuota"/>
+                        </FlowPane>
+
+                        <VBox spacing="2.0" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                            <Label text="Clases"/>
+                            <Label styleClass="ayuda" text="Puedes marcar varias"/>
+                        </VBox>
+                        <FlowPane fx:id="panelClases" hgap="18.0" vgap="8.0" prefWrapLength="340.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <CheckBox text="Spinning"/>
+                            <CheckBox text="Yoga"/>
+                            <CheckBox text="Pilates"/>
+                            <CheckBox text="Zumba"/>
+                            <CheckBox text="Body Pump"/>
+                            <CheckBox text="Crossfit"/>
+                            <CheckBox text="Natación"/>
+                            <CheckBox text="Boxeo"/>
+                        </FlowPane>
+                    </GridPane>
+
+                    <Label maxWidth="Infinity" styleClass="seccion" text="Domiciliación"/>
+                    <GridPane hgap="12.0" vgap="7.0">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150.0" prefWidth="150.0"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="IBAN" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtIban" promptText="Ej.: ES91 2100 0418 4502 0005 1332" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    </GridPane>
+
+                    <Region VBox.vgrow="ALWAYS" minHeight="0.0"/>
+                    <Separator/>
+
+                    <!-- Botones: destructiva a la izquierda y separada, principal a la derecha -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Button onAction="#vaciarFormulario" styleClass="boton-peligro" text="Vaciar formulario…">
+                            <tooltip><Tooltip text="Borra lo escrito en el formulario. Te pedirá confirmación."/></tooltip>
+                        </Button>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Button onAction="#cancelar" cancelButton="true" text="Cancelar"/>
+                        <Button onAction="#guardarSocio" defaultButton="true" styleClass="boton-principal" text="Guardar socio">
+                            <tooltip><Tooltip text="Ctrl+S"/></tooltip>
+                        </Button>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Lista de socios -->
+            <VBox fx:id="panelLista" spacing="10.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label fx:id="lblTituloLista" styleClass="titulo" text="Socios registrados"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtBuscar" prefWidth="240.0" promptText="Buscar por nombre o apellido (Ctrl+F)"/>
+                </HBox>
+                <Label styleClass="ayuda" text="Clic derecho sobre un socio para ver más acciones."/>
+
+                <TableView fx:id="tablaSocios" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNombre" prefWidth="190.0" text="Nombre y apellidos"/>
+                        <TableColumn fx:id="colNacimiento" prefWidth="110.0" text="Nacimiento"/>
+                        <TableColumn fx:id="colProvincia" prefWidth="100.0" text="Provincia"/>
+                        <TableColumn fx:id="colCuota" prefWidth="85.0" text="Cuota"/>
+                        <TableColumn fx:id="colClases" prefWidth="140.0" text="Clases"/>
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <contextMenu>
+                        <ContextMenu>
+                            <items>
+                                <MenuItem text="Editar ficha" accelerator="Shortcut+E" onAction="#noDisponible"/>
+                                <MenuItem text="Duplicar" onAction="#noDisponible"/>
+                                <MenuItem text="Renovar cuota" accelerator="Shortcut+R" onAction="#noDisponible"/>
+                                <MenuItem text="Congelar cuota" onAction="#noDisponible"/>
+                                <MenuItem text="Ver historial de pagos" onAction="#noDisponible"/>
+                                <MenuItem text="Imprimir ficha" accelerator="Shortcut+P" onAction="#noDisponible"/>
+                                <SeparatorMenuItem/>
+                                <MenuItem text="Dar de baja…" styleClass="item-peligro" onAction="#darDeBaja"/>
+                            </items>
+                        </ContextMenu>
+                    </contextMenu>
+                    <placeholder><Label text="No hay socios que coincidan con la búsqueda."/></placeholder>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ABAJO: barra de estado -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra-estado">
+            <Label fx:id="lblEstado" text="Listo"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Ctrl+S guardar · Ctrl+N nuevo · Ctrl+F buscar · F1 ayuda"/>
+        </HBox>
+    </bottom>
+</BorderPane>
