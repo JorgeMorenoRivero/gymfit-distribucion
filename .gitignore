@@ -6,3 +6,4 @@ dependency-reduced-pom.xml
 *.jks
 *.p12
 *.keystore
+dist/
