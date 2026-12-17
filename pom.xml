@@ -7,7 +7,7 @@
     <groupId>es.jorge</groupId>
     <artifactId>gymfit-rediseno</artifactId>
     <version>1.0</version>
-    <name>GymFit Manager - Rediseño (DI T6-7)</name>
+    <name>GymFit Manager - Distribución (DI T11)</name>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -29,6 +29,7 @@
     </dependencies>
 
     <build>
+        <finalName>GymFitManager</finalName>
         <plugins>
             <plugin>
                 <groupId>org.openjfx</groupId>
@@ -37,6 +38,39 @@
                 <configuration>
                     <mainClass>es.jorge.gymfit/es.jorge.gymfit.GymFitApp</mainClass>
                 </configuration>
+            </plugin>
+
+            <!-- JAR ejecutable con FXML y librerías de JavaFX dentro -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>es.jorge.gymfit.Launcher</mainClass>
+                                </transformer>
+                            </transformers>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>**/module-info.class</exclude>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

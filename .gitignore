@@ -2,3 +2,7 @@ target/
 .idea/
 *.iml
 out/
+dependency-reduced-pom.xml
+*.jks
+*.p12
+*.keystore
