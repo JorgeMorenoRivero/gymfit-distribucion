@@ -1,0 +1,8 @@
+GymFit Manager 1.0
+Copyright (c) 2026 Jorge Moreno Rivero
+
+Se permite instalar y usar este programa en los equipos de recepción
+de la cadena GymFit. No se permite su venta ni su distribución
+modificada sin permiso del autor.
+
+El programa se entrega tal cual, sin garantías de ningún tipo.
